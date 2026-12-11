@@ -1,0 +1,19 @@
+{
+  "name": "antigravity-bridge",
+  "version": "1.0.0",
+  "description": "Antigravity Local Bridge Daemon for HTTP chat and streaming",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "tsc --noEmit",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "baileys-mcp",
+  "version": "1.0.0",
+  "description": "WhatsApp Baileys MCP Server with SQLite persistence and Web UI",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "import:chat": "tsx src/importer/importChat.ts",
+    "service:install": "bash scripts/install-service.sh",
+    "service:uninstall": "bash scripts/uninstall-service.sh",
+    "service:status": "launchctl list | grep baileys-mcp || echo 'Service not loaded'",
+    "service:logs": "tail -f ~/Library/Logs/baileys-mcp/stdout.log",
+    "bridge:start": "tsx bridge/src/index.ts",
+    "bridge:dev": "tsx watch bridge/src/index.ts",
+    "postinstall": "node scripts/patch-baileys.js"
+  },
+  "keywords": [
+    "baileys",
+    "mcp",
+    "whatsapp",
+    "sqlite",
+    "model-context-protocol"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@modelcontextprotocol/sdk": "^1.6.1",
+    "@whiskeysockets/baileys": "^6.7.18",
+    "better-sqlite3": "13.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mime-types": "^3.0.2",
+    "msedge-tts": "^2.0.7",
+    "pino": "^9.6.0",
+    "pino-pretty": "^13.0.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "9.6.0",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/mime-types": "^3.0.1",
+    "@types/node": "^22.13.4",
+    "@types/qrcode": "^1.5.5",
+    "@types/qrcode-terminal": "^0.12.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}

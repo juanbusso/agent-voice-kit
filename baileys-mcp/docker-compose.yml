@@ -1,0 +1,13 @@
+services:
+  baileys-mcp:
+    build: .
+    container_name: baileys-mcp
+    restart: unless-stopped
+    ports:
+      - "3333:3333"
+    environment:
+      - PORT=3333
+      - LOG_LEVEL=info
+      - AUTO_RECONNECT=true
+    volumes:
+      - ./auth_info:/app/auth_info
